@@ -20,8 +20,10 @@ ceiling raised to 21,000 in an ordinary change would pass the suite and every re
 The size report never fails by design (its header says so).
 
 The ceiling history settles the G2 grade. A comparison of every ceiling at `e2eabb02` (phase 1's merge) with `HEAD` and
-across each commit that edited the test shows no ceiling rising. Twelve were lowered, and one (bulk-archive's) left with
-its workflow.
+across each commit that edited the test shows no ceiling rising. All fourteen surviving bodies' character ceilings are
+lower at `HEAD` (explore's from 49,997 to 20,000, architect's from 15,601 to 15,525), and two ceilings were deleted:
+bulk-archive's character ceiling left with its workflow (R-rop2-11), and explore's line ceiling (664) went when explore
+came under 500 lines (`cut-explore-onboard`).
 
 ## Goals / Non-Goals
 
@@ -54,29 +56,35 @@ requirement names the report's arithmetic, so the two read one number.
 
 **D3 — The cross-check reads the report's constants from its source.** The script runs `main()` at top level, so
 importing it would print a report into the test run. The test reads `scripts/skill-size-report.mjs` as text and parses
-`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern. It fails when the pattern finds no match or
-their product differs from the test's cap. A function over the text carries the check, so its mutation (a source with
-4,000 tokens) is a direct call. Chosen over moving the constants to a shared module. That would edit the report's
+`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern. It fails naming the file and each constant
+the pattern does not find, and names each constant whose figure differs from the test's own (5,000 tokens, 4 characters a
+token, whose product is the cap). Each constant is compared, not their product: a report at 4,000 tokens and five
+characters a token multiplies to the cap and would still print the wrong estimate. A function over the text carries the
+check, so its mutations (a source with 4,000 tokens, one at 4,000 tokens and 5 characters) are direct calls. Chosen over moving the constants to a shared module. That would edit the report's
 structure for one comparison, and the report must keep running from `dist/` with no build step of its own.
 
 **D4 — A ceiling is never raised to fit a body.** The requirement keeps the convention's rule, not a looser one: a
-ceiling below the cap is lowered as a named edit when its body shrinks, and a breach is fixed by moving procedure. The
-cap check makes the ceiling's upper bound mechanical. A ceiling raised below the cap would still be caught only in
-review, as today, since a test cannot tell a raise from a re-recording. The requirement names that limit by stating the
-rule.
+breach is fixed by moving procedure, and no ceiling is raised to fit a body, below the cap or past it. The cap check
+makes the ceiling's upper bound mechanical. A ceiling raised below the cap would still be caught only in review, as
+today, since a test cannot tell a raise from a re-recording, and the requirement says which of its rows review holds.
+Lowering a ceiling when its body shrinks, the program's stages' own work, is not carried past the program (Sal,
+2026-11-28, at this proposal's walk): a ceiling left above its body's size is slack the cap still bounds.
 
 **D5 — The grading is written at archive, in the doc.** The charter puts G0 to G3's grades "in the status log". The
-archive writes the stage's Shipped as and a status-log entry grading each goal with its evidence:
+archive, following the At archive list below, writes the stage's Shipped as and a status-log entry grading each goal
+with its evidence:
 
 | goal | evidence |
 |---|---|
-| G0 | the three removal rulings (R-rop2-11 to R-rop2-13), each named in its stage's Shipped as; the full suite passing; every baseline change through a named delta |
+| G0 | the three removal rulings (R-rop2-11 to R-rop2-13), each named in its stage's Shipped as; the full suite passing; every baseline change through a named delta; one named gap, `orbit-onboard`'s `Enumerates orbit-distinctive layers` scenario still naming "D-arc Stage D2" beside program architecture, which onboard's body omits under `orbit-conventions`' `Tightened bodies carry no provenance` (`cut-explore-onboard`'s Shipped as): the scenario is met in substance and its text stays (Sal, 2026-11-28, at this proposal's walk) |
 | G1 | `npm run size:report` at this archive, every body listed |
-| G2 | the ceiling history above; the budget test and the size report running in CI throughout |
-| G3 | no cut list entry was marked yes, so none was replayed (R-rop2-10); the replay baseline is available to run |
+| G2 | the ceiling history above, saved as `ceiling-history.md`; the budget test and the size report running in CI throughout |
+| G3 | no cut list entry was marked yes, so none was replayed (R-rop2-10); the edits each cut stage's Shipped as names reconciled with the inventory's list, and every edit that landed outside it (explore's sixth move to a reference, added at apply, and the cut `cut-explore-onboard` took at propose among them) named with its replay judgement under R-rop2-10, read from that stage's trail; the replay baseline is available to run |
 
-`CLAUDE.md`'s program paragraph is updated in the same tail: phase 2 done, and `automate-dev-flow` going back to
-architecture to be rescoped before any stage is proposed (R-rop2-3).
+`CLAUDE.md` is updated in the same tail at every site that names phase 2 live: the `## Programs: one live` heading
+(which becomes `## Programs: none live`), phase 2's paragraph (complete, `close` shipped), `automate-dev-flow`'s
+paragraph (no longer paused: it goes back to architecture to be rescoped before any stage is proposed, R-rop2-3), the
+Source of truth entry calling phase 2 "the live program", and the When in doubt sentence naming the live program.
 
 ## Risks / Trade-offs
 
@@ -87,6 +95,18 @@ architecture to be rescoped before any stage is proposed (R-rop2-3).
 - [The 5,000-token figure changes in Claude Code] → The figure is a constant in two files that the cross-check keeps
   equal. A change is one edit to the report, one to the test and a MODIFIED delta of this requirement.
 
+## At archive
+
+The archive session reads this list; none of it is a task, since an at-archive task would hold the apply gate.
+
+- The evidence: `ceiling-history.md` in this change (task 1.1's comparison) and `npm run size:report` run at the
+  archive, every body listed.
+- The stage's Shipped as and a status-log entry in `orbit/architecture/reduce-orbit-phase2.md` grade G0 to G3, each
+  goal with the evidence D5's table names.
+- `CLAUDE.md` is edited at every site D5 names.
+- The archive tail carries both documents: one `--include` each for `orbit/architecture/reduce-orbit-phase2.md` and
+  `CLAUDE.md`.
+
 ## Touchpoints
 
 - `test/core/templates/skill-body-budget.test.ts` — the cap check, the cross-check, their mutations, the scenario tags,
@@ -94,4 +114,4 @@ architecture to be rescoped before any stage is proposed (R-rop2-3).
 - `scripts/skill-size-report.mjs` — header comment naming the requirement.
 - `skill_body_convention.md` — the budget bullet names the requirement.
 - `orbit/architecture/reduce-orbit-phase2.md` — at archive: Shipped as and the status log's grading.
-- `CLAUDE.md` — at archive: the program paragraph.
+- `CLAUDE.md` — at archive: every site naming phase 2 live (D5).
