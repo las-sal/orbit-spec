@@ -56,12 +56,13 @@ requirement names the report's arithmetic, so the two read one number.
 
 **D3 — The cross-check reads the report's constants from its source.** The script runs `main()` at top level, so
 importing it would print a report into the test run. The test reads `scripts/skill-size-report.mjs` as text and parses
-`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern. It fails naming the file and each constant
-the pattern does not find, and names each constant whose figure differs from the test's own (5,000 tokens, 4 characters a
+`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern. It fails naming the file and each constant the
+pattern does not find, and names each constant whose figure differs from the test's own (5,000 tokens, 4 characters a
 token, whose product is the cap). Each constant is compared, not their product: a report at 4,000 tokens and five
 characters a token multiplies to the cap and would still print the wrong estimate. A function over the text carries the
-check, so its mutations (a source with 4,000 tokens, one at 4,000 tokens and 5 characters) are direct calls. Chosen over moving the constants to a shared module. That would edit the report's
-structure for one comparison, and the report must keep running from `dist/` with no build step of its own.
+check, so its mutations (a source with 4,000 tokens, one at 4,000 tokens and 5 characters) are direct calls. Chosen over
+moving the constants to a shared module. That would edit the report's structure for one comparison, and the report must
+keep running from `dist/` with no build step of its own.
 
 **D4 — A ceiling is never raised to fit a body.** The requirement keeps the convention's rule, not a looser one: a
 breach is fixed by moving procedure, and no ceiling is raised to fit a body, below the cap or past it. The cap check
@@ -79,7 +80,7 @@ with its evidence:
 | G0 | the three removal rulings (R-rop2-11 to R-rop2-13), each named in its stage's Shipped as; the full suite passing; every baseline change through a named delta; one named gap, `orbit-onboard`'s `Enumerates orbit-distinctive layers` scenario still naming "D-arc Stage D2" beside program architecture, which onboard's body omits under `orbit-conventions`' `Tightened bodies carry no provenance` (`cut-explore-onboard`'s Shipped as): the scenario is met in substance and its text stays (Sal, 2026-11-28, at this proposal's walk) |
 | G1 | `npm run size:report` at this archive, every body listed |
 | G2 | the ceiling history above, saved as `ceiling-history.md`; the budget test and the size report running in CI throughout |
-| G3 | no cut list entry was marked yes, so none was replayed (R-rop2-10); the edits each cut stage's Shipped as names reconciled with the inventory's list, and every edit that landed outside it (explore's sixth move to a reference, added at apply, and the cut `cut-explore-onboard` took at propose among them) named with its replay judgement under R-rop2-10, read from that stage's trail; the replay baseline is available to run |
+| G3 | no cut list entry was marked yes, so none was replayed (R-rop2-10); the edits each cut stage's Shipped as names reconciled with the inventory's list, and every edit that landed outside it (explore's sixth move to a reference, added at apply, among them) named with its replay judgement under R-rop2-10, read from that stage's trail; the replay baseline is available to run |
 
 `CLAUDE.md` is updated in the same tail at every site that names phase 2 live: the `## Programs: one live` heading
 (which becomes `## Programs: none live`), phase 2's paragraph (complete, `close` shipped), `automate-dev-flow`'s

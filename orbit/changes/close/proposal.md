@@ -18,8 +18,8 @@ alongside the charter's grading of G0 to G3.
   - a breach is fixed by moving a step's procedure to a reference file, and no ceiling is raised to fit a body, below
     the cap or past it. The suite enforces the 20,000-character cap; review holds the rest of this rule.
 - **The budget test holds it.** `skill-body-budget.test.ts` fails when any ceiling is over 20,000 characters, naming
-  the body. It also fails when either of `scripts/skill-size-report.mjs`' two constants differs from the test's, so the test and the
-  report measure the same budget. Each new check is shown failing on a clean mutation.
+  the body. It also fails when either of `scripts/skill-size-report.mjs`' two constants differs from the test's, so
+  the test and the report measure the same budget. Each new check is shown failing on a clean mutation.
 - **Stale figures corrected.** Two ceiling comments give sizes taken before `cut-explore-onboard`'s walk: explore's
   (19,854, now 19,984) and onboard's (19,939, now 19,951). They are corrected. The size report's header comment and the
   test's doc comment say the cap is permanent, not a goal of this program alone.
