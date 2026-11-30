@@ -31,7 +31,8 @@ came under 500 lines (`cut-explore-onboard`).
 
 - G1 becomes a baseline requirement that outlives the program, with the suite failing on a ceiling over the cap.
 - The test's cap and the size report's arithmetic cannot drift apart unnoticed.
-- The two stale ceiling comments are corrected ("Fix what we see now").
+- The two stale ceiling comments are corrected ("Fix what we see now"), and so is the baseline row that still names
+  explore's deleted line ceiling (D6).
 - The program's goals are graded with evidence at archive, and `CLAUDE.md` names what comes next.
 
 **Non-Goals:**
@@ -56,8 +57,9 @@ requirement names the report's arithmetic, so the two read one number.
 
 **D3 — The cross-check reads the report's constants from its source.** The script runs `main()` at top level, so
 importing it would print a report into the test run. The test reads `scripts/skill-size-report.mjs` as text and parses
-`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern. It fails naming the file and each constant the
-pattern does not find, and names each constant whose figure differs from the test's own (5,000 tokens, 4 characters a
+`KEPT_AFTER_COMPACTION` and `CHARS_PER_TOKEN` with an anchored pattern, after taking its comments out, so a
+declaration left inside a comment is never read in place of the live one. It fails naming the file and each constant
+the pattern does not find exactly once, and names each constant whose figure differs from the test's own (5,000 tokens, 4 characters a
 token, whose product is the cap). Each constant is compared, not their product: a report at 4,000 tokens and five
 characters a token multiplies to the cap and would still print the wrong estimate. A function over the text carries the
 check, so its mutations (a source with 4,000 tokens, one at 4,000 tokens and 5 characters) are direct calls. Chosen over
@@ -82,10 +84,26 @@ with its evidence:
 | G2 | the ceiling history above, saved as `ceiling-history.md`; the budget test and the size report running in CI throughout |
 | G3 | no cut list entry was marked yes, so none was replayed (R-rop2-10); the edits each cut stage's Shipped as names reconciled with the inventory's list, and every edit that landed outside it (explore's sixth move to a reference, added at apply, among them) named with its replay judgement under R-rop2-10, read from that stage's trail; the replay baseline is available to run |
 
-`CLAUDE.md` is updated in the same tail at every site that names phase 2 live: the `## Programs: one live` heading
-(which becomes `## Programs: none live`), phase 2's paragraph (complete, `close` shipped), `automate-dev-flow`'s
-paragraph (no longer paused: it goes back to architecture to be rescoped before any stage is proposed, R-rop2-3), the
-Source of truth entry calling phase 2 "the live program", and the When in doubt sentence naming the live program.
+`CLAUDE.md` is updated in the same tail with what is true at archive, and no more. Phase 2's paragraph records that
+`close` shipped, its goals graded, and that the program awaits Sal's ratification of `close`, whose `Complete:` slot
+stays open until then; every other site naming phase 2 live or `automate-dev-flow` paused stays as it is. The architect
+session that records the ratification writes the rest, as phase 1's did (`7ebba105`): phase 2's paragraph with every
+declared stage done and, at arc-done, the program PR remaining, and `automate-dev-flow`'s paragraph no longer paused:
+it goes back to architecture to be rescoped before any stage is proposed (R-rop2-3), and the Source of truth entry
+calling it "the paused program" and the When in doubt clause saying it "is paused until it is done" follow. Once the
+program is complete, the `## Programs: one live` heading becomes `## Programs: none live`, and the Source of truth
+entry calling phase 2 "the live program" and the When in doubt sentence naming the live program follow. Chosen over
+declaring the program complete at archive (Sal, 2026-11-30, at the system pass's walk): `CLAUDE.md` would otherwise
+disagree with `orbit architecture status` until the ratification.
+
+**D6 — The stale edit-ledger row is qualified here.** `orbit-conventions`' `An edit ledger holds every tightened body
+to its recorded text` names, in its table of the test edits `tighten-bodies` could make, explore's line ceiling held
+at 664 under R-rop-8 and RG3 as amended to 669. `cut-explore-onboard` deleted that ceiling, and this change's
+requirement says no body has a line ceiling of its own, so the row read as current would contradict it. A MODIFIED
+delta changes that one clause to say the ceiling held until `cut-explore-onboard` deleted it; the requirement's six
+scenarios are carried unchanged, with their existing tags in `tightened-bodies.test.ts`. Chosen over leaving the row
+and naming it as a second gap in G0's grade (Sal, 2026-11-30, at the system pass's walk): a known-false line is fixed
+in the stage that finds it.
 
 ## Risks / Trade-offs
 
@@ -100,11 +118,13 @@ Source of truth entry calling phase 2 "the live program", and the When in doubt 
 
 The archive session reads this list; none of it is a task, since an at-archive task would hold the apply gate.
 
-- The evidence: `ceiling-history.md` in this change (task 1.1's comparison) and `npm run size:report` run at the
-  archive, every body listed.
+- The evidence: `ceiling-history.md` in this change (task 1.1's comparison), re-run before the change moves with
+  `node orbit/changes/close/ceiling-history.mjs > orbit/changes/close/ceiling-history.md` so its endpoint is the
+  archived state, and `npm run size:report` run at the archive, every body listed.
 - The stage's Shipped as and a status-log entry in `orbit/architecture/reduce-orbit-phase2.md` grade G0 to G3, each
   goal with the evidence D5's table names.
-- `CLAUDE.md` is edited at every site D5 names.
+- `CLAUDE.md`: phase 2's paragraph only, as D5 says (`close` shipped, ratification pending). The sites D5 leaves to
+  the ratification session are not edited here.
 - The archive tail carries both documents: one `--include` each for `orbit/architecture/reduce-orbit-phase2.md` and
   `CLAUDE.md`.
 
@@ -114,5 +134,6 @@ The archive session reads this list; none of it is a task, since an at-archive t
   the corrected comments.
 - `scripts/skill-size-report.mjs` — header comment naming the requirement.
 - `skill_body_convention.md` — the budget bullet names the requirement.
+- `orbit/specs/orbit-conventions/spec.md` — at archive, through the MODIFIED delta: the edit-ledger row's one clause (D6).
 - `orbit/architecture/reduce-orbit-phase2.md` — at archive: Shipped as and the status log's grading.
-- `CLAUDE.md` — at archive: every site naming phase 2 live (D5).
+- `CLAUDE.md` — at archive: phase 2's paragraph (D5); the other sites at the ratification of `close`.

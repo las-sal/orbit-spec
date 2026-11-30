@@ -75,7 +75,9 @@ function budgetFailures(bodies: Array<[string, string]>, ceilings = CHARACTER_CE
   for (const [dir, text] of bodies) {
     const ceiling = ceilings[dir];
     if (ceiling === undefined) {
-      out.push(`${dir} has no character ceiling: add one at its size plus 5% (${Math.ceil(text.length * 1.05)}); ${BUDGET_RULE}`);
+      out.push(
+        `${dir} has no character ceiling: add one at its size plus 5%, capped at ${CAP} (${Math.min(Math.ceil(text.length * 1.05), CAP)}); ${BUDGET_RULE}`,
+      );
     } else if (text.length > ceiling) {
       out.push(`${dir} is ${text.length} characters, over its ceiling of ${ceiling}: ${BUDGET_RULE}`);
     }
@@ -101,18 +103,25 @@ const REPORT_CONSTANTS: Array<[string, number]> = [
   ['CHARS_PER_TOKEN', CHARS_PER_TOKEN],
 ];
 
+/** The source with its comments taken out: each block comment blanked (its newlines kept), then each line comment cut. */
+const withoutComments = (source: string): string =>
+  source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' ')).replace(/\/\/[^\n]*/g, '');
+
 /**
- * Where the size report's source and the test disagree on the budget: each constant its anchored pattern does not find
- * (a line `const <NAME> = <digits>;`), else each constant whose figure differs from the test's own. Each constant is
- * compared on its own, so a report whose two figures still multiply to the cap fails too.
+ * Where the size report's source and the test disagree on the budget. Comments are taken out first, so only a live
+ * declaration is read: each constant its anchored pattern (a line `const <NAME> = <digits>;`) does not find exactly
+ * once fails, else each constant whose figure differs from the test's own. Each constant is compared on its own, so a
+ * report whose two figures still multiply to the cap fails too.
  */
 function sizeReportFailures(source: string): string[] {
+  const live = withoutComments(source);
   const found = new Map<string, number>();
   const missing: string[] = [];
   for (const [name] of REPORT_CONSTANTS) {
-    const m = source.match(new RegExp(`^const ${name} = (\\d+);$`, 'm'));
-    if (m) found.set(name, Number(m[1]));
-    else missing.push(`${SIZE_REPORT} declares no \`const ${name} = <number>;\` for the budget test to read`);
+    const matches = [...live.matchAll(new RegExp(`^const ${name} = (\\d+);[ \\t]*$`, 'gm'))];
+    if (matches.length === 1) found.set(name, Number(matches[0][1]));
+    else if (matches.length === 0) missing.push(`${SIZE_REPORT} declares no \`const ${name} = <number>;\` for the budget test to read`);
+    else missing.push(`${SIZE_REPORT} declares \`const ${name} = <number>;\` ${matches.length} times; the budget test reads exactly one`);
   }
   if (missing.length > 0) return missing;
   return REPORT_CONSTANTS.filter(([name, mine]) => found.get(name) !== mine).map(
@@ -158,6 +167,13 @@ describe('skill body budget (orbit-skill-generation: Every generated skill body 
       `${SIZE_REPORT}'s KEPT_AFTER_COMPACTION is 4000, the budget test's is 5000: the two must measure the same budget`,
       `${SIZE_REPORT}'s CHARS_PER_TOKEN is 5, the budget test's is 4: the two must measure the same budget`,
     ]);
+    const commentedOriginal = source.replace(
+      'const KEPT_AFTER_COMPACTION = 5000;',
+      '/*\nconst KEPT_AFTER_COMPACTION = 5000;\n*/\n// const KEPT_AFTER_COMPACTION = 5000;\nconst KEPT_AFTER_COMPACTION = 4000;',
+    );
+    expect(sizeReportFailures(commentedOriginal)).toEqual([
+      `${SIZE_REPORT}'s KEPT_AFTER_COMPACTION is 4000, the budget test's is 5000: the two must measure the same budget`,
+    ]);
   });
 
   // @scenario behaviour orbit-skill-generation :: Every generated skill body fits what a compaction keeps :: A size report constant the test cannot find fails the suite
@@ -169,6 +185,17 @@ describe('skill body budget (orbit-skill-generation: Every generated skill body 
     expect(sizeReportFailures(neither)).toEqual([
       `${SIZE_REPORT} declares no \`const KEPT_AFTER_COMPACTION = <number>;\` for the budget test to read`,
       `${SIZE_REPORT} declares no \`const CHARS_PER_TOKEN = <number>;\` for the budget test to read`,
+    ]);
+    const commentedLive = source.replace(
+      'const KEPT_AFTER_COMPACTION = 5000;',
+      '/*\nconst KEPT_AFTER_COMPACTION = 5000;\n*/\nconst KEPT_AFTER_COMPACTION = 4_000;',
+    );
+    expect(sizeReportFailures(commentedLive)).toEqual([
+      `${SIZE_REPORT} declares no \`const KEPT_AFTER_COMPACTION = <number>;\` for the budget test to read`,
+    ]);
+    const twice = source.replace('const CHARS_PER_TOKEN = 4;', 'const CHARS_PER_TOKEN = 4;\nconst CHARS_PER_TOKEN = 4;');
+    expect(sizeReportFailures(twice)).toEqual([
+      `${SIZE_REPORT} declares \`const CHARS_PER_TOKEN = <number>;\` 2 times; the budget test reads exactly one`,
     ]);
   });
 
@@ -193,5 +220,17 @@ describe('skill body budget (orbit-skill-generation: Every generated skill body 
       `orbit-explore is ${lines(explore[1])} lines, over its limit of ${lines(explore[1]) - 1}: ${BUDGET_RULE}`,
     ]);
     expect(BUDGET_RULE).toContain('skill_body_convention.md');
+  });
+
+  it('a body with no ceiling is told a ceiling of its size plus 5%, capped at the cap', () => {
+    const small = 'x'.repeat(10000);
+    expect(budgetFailures([['orbit-new-body', small]], {})).toEqual([
+      `orbit-new-body has no character ceiling: add one at its size plus 5%, capped at 20000 (10500); ${BUDGET_RULE}`,
+    ]);
+    const nearCap = 'x'.repeat(19500);
+    expect(budgetFailures([['orbit-new-body', nearCap]], {})).toEqual([
+      `orbit-new-body has no character ceiling: add one at its size plus 5%, capped at 20000 (20000); ${BUDGET_RULE}`,
+    ]);
+    expect(capFailures({ 'orbit-new-body': 20000 })).toEqual([]);
   });
 });

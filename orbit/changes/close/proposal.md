@@ -24,10 +24,13 @@ alongside the charter's grading of G0 to G3.
   (19,854, now 19,984) and onboard's (19,939, now 19,951). They are corrected. The size report's header comment and the
   test's doc comment say the cap is permanent, not a goal of this program alone.
 - **`skill_body_convention.md`** names the requirement as the rule behind its budget bullet.
+- **A stale baseline row qualified.** `orbit-conventions`' `An edit ledger holds every tightened body to its recorded
+  text` still names explore's line ceiling at 664 in the present tense, though `cut-explore-onboard` deleted it. A
+  MODIFIED delta records that the ceiling held until then (Sal, 2026-11-30, at the system pass's walk).
 - **The program graded at archive.** The stage's Shipped as and the doc's status log grade G0 to G3, each with its
-  evidence: the removals by ruling, the size report, the ceiling history, and the replay marks. `CLAUDE.md`, at every
-  site that names phase 2 live, records that phase 2 is done and that `automate-dev-flow` goes back to architecture to
-  be rescoped first (R-rop2-3).
+  evidence: the removals by ruling, the size report, the ceiling history, and the replay marks. `CLAUDE.md` records that
+  `close` shipped and awaits Sal's ratification. The architect session that ratifies it records the program's stages
+  done and `automate-dev-flow` going back to architecture to be rescoped first (R-rop2-3).
 
 No skill body's text changes, so the cut ledger and the parity hashes are untouched, and nothing is replayed
 (R-rop2-10).
@@ -41,6 +44,8 @@ No skill body's text changes, so the cut ledger and the parity hashes are untouc
 ### Modified Capabilities
 
 - `orbit-skill-generation`: ADDED requirement, "Every generated skill body fits what a compaction keeps".
+- `orbit-conventions`: MODIFIED requirement, "An edit ledger holds every tightened body to its recorded text" (one
+  clause of its test-edit table; its six scenarios carried unchanged).
 
 ## Impact
 
@@ -49,6 +54,7 @@ No skill body's text changes, so the cut ledger and the parity hashes are untouc
 - `scripts/skill-size-report.mjs`: header comment only. It still reports and never fails.
 - `skill_body_convention.md`: one sentence naming the requirement.
 - The new requirement's four scenarios are tagged (`@scenario behaviour`) on the budget-test cases that assert them.
+- `orbit-conventions`' edit-ledger requirement: one clause, through the MODIFIED delta; no test changes with it.
 - At archive: `orbit/architecture/reduce-orbit-phase2.md` (Shipped as, status log) and `CLAUDE.md`.
 - Adopters: none. The budget test and the size report are development-time checks of this repository; nothing
   `orbit init` or `orbit update` writes changes.

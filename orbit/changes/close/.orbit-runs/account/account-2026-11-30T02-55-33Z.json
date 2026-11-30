@@ -1,0 +1,25 @@
+{
+  "command": "account",
+  "timestamp": "2026-11-30T02:55:33Z",
+  "change": "close",
+  "model": "claude-opus-5-5",
+  "built": "G1 now outlives the program. A new baseline requirement in orbit-skill-generation says every generated skill body stays at or under the 5,000 estimated tokens a compaction keeps, measured as the size report measures it (20,000 characters). The budget test now fails when any body's ceiling is over 20,000 characters, naming the body, and when the size report's two figures (tokens kept, characters per token) differ from the test's, each compared on its own and read only from a live line of the report, never from a comment. A body with no ceiling is told one capped at 20,000. Each new check was shown failing on a deliberately broken copy. Two stale size figures in the test's comments were corrected, and the test, the size report and skill_body_convention.md name the requirement. A row of orbit-conventions that still named explore's deleted line ceiling now says the ceiling held until cut-explore-onboard deleted it. The ceiling history since phase 1's merge, saved with the change beside the script that produces it, shows no ceiling rising; the archive re-runs it. At archive CLAUDE.md records only that close shipped and awaits ratification; the ratification session records the program's stages done and automate-dev-flow going back to architecture.",
+  "seams": "None.",
+  "deviations": "Two edits go beyond close's charter (the size report against G1, the ceilings at their final sizes, the goals graded), each at Sal's word: the lasting G1 requirement in orbit-skill-generation (at propose, 2026-11-28), and the corrected orbit-conventions row (at the system pass's walk, 2026-11-30).",
+  "defines": [
+    {
+      "term": "budget test",
+      "definition": "the test in the suite that renders every skill body and fails when one is over its size limits"
+    },
+    {
+      "term": "ceiling",
+      "definition": "a body's own size limit in characters, held by the budget test"
+    },
+    {
+      "term": "size report",
+      "definition": "`npm run size:report`, which prints every body's size against the 5,000 tokens and never fails"
+    }
+  ],
+  "detail": "skill-body-budget.test.ts: CAP, capFailures(), sizeReportFailures() over the report source with comments taken out (anchored `^const NAME = (\\d+);[ \\t]*$`, exactly one match each), the missing-ceiling hint capped; four scenarios tagged behaviour. orbit-conventions MODIFIED delta: `An edit ledger holds every tightened body to its recorded text`, one clause, six scenarios carried (text tags in tightened-bodies.test.ts), fingerprint verified. ceiling-history.mjs kept beside ceiling-history.md (5 commits since e2eabb02, 0 rises). Walk logs address-reviews-2026-11-30T02-37-15Z and -02-53-28Z.",
+  "replaces": "account-2026-11-30T02-16-09Z.json"
+}

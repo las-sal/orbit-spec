@@ -11,7 +11,7 @@
  * reduce-orbit-phase2. It reports and never fails: it always exits 0, so a CI step running it cannot fail the build.
  * The suite carries the requirement: `test/core/templates/skill-body-budget.test.ts` fails on a body over its
  * ceiling or a ceiling over the cap, and when KEPT_AFTER_COMPACTION or CHARS_PER_TOKEN below differs from its own
- * (it reads each from this file as `const <NAME> = <digits>;`, so keep that form).
+ * (it reads each from this file as one live `const <NAME> = <digits>;` line, outside any comment, so keep that form).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
