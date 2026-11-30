@@ -29,9 +29,10 @@ R-rop-3, R-rop-4, R-rop-8). `test/core/templates/skill-body-budget.test.ts` poin
   the body, and its steps' headings move with its reference, where citations of them resolve.
 - **Every body stays the same under every configuration.** The body's text never depends on a setting; a setting
   changes only what a command returns.
-- **The budget holds.** Each generated body stays under its character ceiling, and under 500 lines. Explore is under
-  500 lines too since stage `cut-explore-onboard`, which deleted the line ceiling of its own it was held by until then.
-  Fix a breach by moving a step's procedure as above, never by raising a ceiling.
+- **The budget holds.** `orbit-skill-generation`'s requirement "Every generated skill body fits what a compaction
+  keeps" is the rule: each generated body stays under its character ceiling, no ceiling is over 20,000 characters
+  (5,000 estimated tokens), and every body stays under 500 lines. Explore is under 500 lines too since stage
+  `cut-explore-onboard`, which deleted the line ceiling of its own it was held by until then. Fix a breach by moving a step's procedure as above, never by raising a ceiling.
 
 ## Examples
 
