@@ -1,0 +1,67 @@
+{
+  "command": "apply",
+  "timestamp": "2026-11-30T02:16:09Z",
+  "change": "close",
+  "kind": "workflow",
+  "model": "claude-opus-5-5",
+  "consent": "user-invoked",
+  "tasks_completed": 7,
+  "tasks_remaining": 0,
+  "user_validation_remaining": 0,
+  "chunk": null,
+  "chunk_name": null,
+  "chunk_complete": true,
+  "tasks_completed_this_session": 7,
+  "files_touched": [
+    "orbit/changes/close/.orbit-runs/address-reviews-2026-11-28T16-18-46Z.json",
+    "orbit/changes/close/.orbit-runs/address-reviews-2026-11-28T17-15-44Z.json",
+    "orbit/changes/close/.orbit-runs/address-reviews-2026-11-28T18-39-28Z.json",
+    "orbit/changes/close/.orbit-runs/external-prompt-proposal-2026-11-28T04-10-07Z.md",
+    "orbit/changes/close/.orbit-runs/external-proposal-2026-11-28T04-13-39Z.md",
+    "orbit/changes/close/.orbit-runs/propose-2026-11-28T03-27-18Z.json",
+    "orbit/changes/close/.orbit-runs/review-external-2026-11-28T04-10-35Z.json",
+    "orbit/changes/close/.orbit-runs/review-proposal-2026-11-28T04-13-20Z.json",
+    "orbit/changes/close/.orbit-runs/review-proposal-2026-11-28T18-27-59Z.json",
+    "orbit/changes/close/design.md",
+    "orbit/changes/close/proposal.md",
+    "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+    "orbit/changes/close/tasks.md",
+    "scripts/skill-size-report.mjs",
+    "skill_body_convention.md",
+    "test/core/templates/skill-body-budget.test.ts"
+  ],
+  "diff_base": "be03922b61faa658b8d482542c1a248d0bcc400d",
+  "final_assessment": "7 of 7 tasks done. baseline 220 files / 4549 tests, after 220 / 4552 (the three new budget cases); four clean mutations each caught; no src/ or generated-body edit",
+  "next_recommended": "/orbit:review --as system --reviewer blind-pair close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": false,
+      "evidence": {
+        "files": [],
+        "share": null,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ]
+}

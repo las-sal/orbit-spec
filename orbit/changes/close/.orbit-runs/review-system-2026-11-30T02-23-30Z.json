@@ -1,0 +1,128 @@
+{
+  "command": "review",
+  "timestamp": "2026-11-30T02:23:30Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "mode": "system",
+  "reviewer_class": "fresh",
+  "depth": "full",
+  "flags": {
+    "parallel": false,
+    "focus": null,
+    "strict": false,
+    "fresh": true,
+    "mark": false,
+    "skip_verify": false
+  },
+  "scorecard": {
+    "completeness": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 1
+    },
+    "correctness": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 0
+    },
+    "coherence": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 2
+    }
+  },
+  "findings": [
+    {
+      "pass": "0",
+      "severity": "SUGGESTION",
+      "dimension": "coherence",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "line": 78,
+      "title": "The missing-ceiling message prescribes an uncapped ceiling, against design's Risks row and the new cap",
+      "recommendation": "Cap the figure the message prescribes: `Math.min(Math.ceil(text.length * 1.05), CAP)`, so the guidance for a new body matches design.md:94 ('a ceiling at its size plus 5%, capped at 20,000') and never names a ceiling capFailures then refuses.",
+      "reproduction": "A new body of 19,500 characters with no ceiling: budgetFailures says 'add one at its size plus 5% (20475)'; a developer who follows it gets capFailures' 'orbit-<dir>'s character ceiling is 20475, over the cap of 20000'. The suite still holds the cap, so nothing ships wrong; the message just sends the developer the wrong way once."
+    },
+    {
+      "pass": "6",
+      "severity": "SUGGESTION",
+      "dimension": "coherence",
+      "file": "orbit/specs/orbit-conventions/spec.md",
+      "line": 1896,
+      "title": "orbit-conventions' edit-ledger row still names explore's line ceiling at 664 beside the new requirement's 'no body has a line ceiling of its own'",
+      "recommendation": "Pre-existing residue from cut-explore-onboard, not introduced here: the row belongs to `An edit ledger holds every tightened body to its recorded text`, a rule about which tests tighten-bodies could edit. Either leave it as that change's historical scope and name it at archive beside G0's other named gap, or qualify it through a MODIFIED delta of that requirement in a later change.",
+      "recommendation_options": [
+        {
+          "label": "A",
+          "body": "Leave the row as tighten-bodies' historical scope; the archive's G0 grade names it as a second known gap beside onboard's 'D-arc Stage D2' scenario."
+        },
+        {
+          "label": "B",
+          "body": "Qualify the row ('deleted at cut-explore-onboard') through a MODIFIED delta of `An edit ledger holds every tightened body to its recorded text`, in this change or a later one (the delta carries every scenario of that requirement)."
+        }
+      ]
+    },
+    {
+      "pass": "0",
+      "severity": "SUGGESTION",
+      "dimension": "completeness",
+      "file": "orbit/changes/close/ceiling-history.md",
+      "line": 3,
+      "title": "The ceiling history stops at 7ff9398a and 4 commits; the apply commit caa95393 also edited the budget test",
+      "recommendation": "At archive, before G2 is graded from this file, append one line: caa95393 edited skill-body-budget.test.ts (comments, the cap, the cross-check) and changed no ceiling value; or re-run the comparison so its HEAD is the archived state. Checked here: the `'orbit-*': <n>` entries at 5efa3775 and at HEAD diff to nothing, so the file's result (0 rises) still holds."
+    }
+  ],
+  "stale_suppressed": [],
+  "commentary": "The change is small and tightly scoped: one ADDED requirement, four checks in one test file, two comment edits and a convention sentence, with no file under src/ and no generated body touched (git diff 2d78bdbc..HEAD, trail excluded). What was probed: every figure in the CHARACTER_CEILING comments against a fresh `npm run size:report` after `npm run build` (all fourteen match, archive's 20,406 arithmetic included); every ceiling at e2eabb02 and at HEAD against ceiling-history.md (all match, none higher); the four scenarios declared and their tagged cases (`status --scenarios`: 4 behaviour, 0 uncovered); the regex's mutations, including that `5_000` and `let` both miss the anchored pattern, and that the mutation cases guard against a no-op replace (the real-source assertion runs first, or a no-op would yield [] and fail); `validate close`, `validate --sources` (35 capabilities, unchanged), and the full suite (220 files, 4552 tests, green). The size report still runs in CI (ci.yml:68), which G2 names. Risk texture is low: the new checks are development-time only and fail loudly rather than pass silently. Pass 0 and Pass 6 ran inline in this worker, by the verify-change and audit-drift categories, rather than by invoking those skills, so the worker wrote no record other than this one; Passes 4 and 5 have no lenses to read in this repository.",
+  "passes_run": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "6"
+  ],
+  "passes_skipped": [
+    "4: no perspectives defined; skip Pass 4 (orbit/lenses/ is absent)",
+    "5: no critical paths defined; skip Pass 5 (orbit/lenses/ is absent)"
+  ],
+  "direction": {
+    "disposition": "forward",
+    "reasoning": "The implementation does what the proposal, design and delta say, and nothing more: the cap, the per-constant cross-check and its missing-constant guard each assert their scenario and are shown failing on a clean mutation, and the stale comments now match the report. What remains is small. Of the three notes, one is a guidance message that could be one call tidier, one is residue older than this change, and one is a line the archive's G2 evidence should carry. None of them changes what the suite enforces or what G1 and G2 grade, so I would carry this to archive and settle the ceiling-history line there."
+  },
+  "final_assessment": "0 critical, 0 warning, 3 suggestion.",
+  "pass_genre": "REVIEW",
+  "verified_walks": [],
+  "iteration": 1,
+  "next_recommended": "/orbit:address-reviews close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": true,
+      "evidence": {
+        "files": [],
+        "share": 0,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-11-28T16:18:46Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/review-proposal-2026-11-28T04-13-20Z.json",
+  "source_command": "review",
+  "source_token": "2026-11-28T04-13-20Z",
+  "latest_apply_token": null,
+  "external_reviewer": null,
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 3,
+    "suggestion": 3
+  },
+  "pushback_verification": "All six verified against current state; none stale. The ceiling maps at e2eabb02 and HEAD were compared key by key (14 lower, bulk-archive absent); npm run size:report reads explore at 344 lines.",
+  "resolution_summary": {
+    "resolved": 6,
+    "stale_suppressed": 0,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "WARNING",
+      "title": "The ceiling history's count is wrong: fourteen character ceilings were lowered, not twelve",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/design.md",
+      "line": 23,
+      "classification": "trivial_fix",
+      "action": "design.md's Context says all fourteen surviving bodies' character ceilings are lower at HEAD, and names the two deleted ceilings: bulk-archive's (R-rop2-11) and explore's line ceiling (664).",
+      "evidence": "git show e2eabb02 / HEAD of skill-body-budget.test.ts: every one of the 14 keys at HEAD is lower; orbit-bulk-archive-change absent; LINE_CEILING {} at HEAD.",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "Twelve were lowered"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "All fourteen surviving bodies' character ceilings are"
+          }
+        ],
+        "searched": [
+          "twelve",
+          "lowered"
+        ],
+        "scope": [
+          "test/core/templates/skill-body-budget.test.ts"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The requirement says the suite holds the rule, but its last two rows are held by no test",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+      "line": 8,
+      "classification": "decision_required",
+      "action": "Option B: row 6 reads 'never raised to fit a body', the lasting lowering duty dropped; the requirement says the suite holds its first four rows and review the last two; row 5 says never by raising a ceiling, below the cap or past it; D4 records the narrowing and Sal's ruling.",
+      "ratified_via": "chat",
+      "recommendation_fork": {
+        "detected": true,
+        "source": "structured",
+        "options_presented": [
+          {
+            "label": "A",
+            "body": "Keep all six rows; reword lines 8-9 and 20 so the suite holds rows 1-4 and review holds rows 5-6 (a raise below the cap cannot be told from a re-recording), and define a named edit as the ceiling's comment naming the change and the previous ceiling."
+          },
+          {
+            "label": "B",
+            "body": "Narrow row 6 to 'never raised to fit a body' (drop the lasting lowering obligation, which the program's stages carried), and reword lines 8-9 and 20 as in A."
+          }
+        ],
+        "chosen": "B"
+      },
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/design.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "The rule is held by the suite",
+          "lowered as a named edit",
+          "raising a ceiling past the cap"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+            "text": "review holds the last two"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "is not carried past the program"
+          }
+        ],
+        "searched": [
+          "held by the suite",
+          "named edit",
+          "past the cap",
+          "lowered",
+          "carries the rule"
+        ],
+        "scope": [
+          "skill_body_convention.md",
+          "test/core/templates/skill-body-budget.test.ts"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The archive's CLAUDE.md edit is scoped to the program paragraph, but four other lines name phase 2 live",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/design.md",
+      "line": 78,
+      "classification": "trivial_fix",
+      "action": "D5 names every CLAUDE.md site naming phase 2 live (the Programs heading, becoming 'Programs: none live'; phase 2's and automate-dev-flow's paragraphs; the Source of truth entry; the When in doubt sentence); the Touchpoints and the proposal point at every site.",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/proposal.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "the program paragraph",
+          "CLAUDE.md`'s program"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "## Programs: none live"
+          },
+          {
+            "path": "orbit/changes/close/proposal.md",
+            "text": "site that names phase 2 live"
+          }
+        ],
+        "searched": [
+          "program paragraph",
+          "paragraph",
+          "live program",
+          "paused until"
+        ],
+        "scope": [
+          "CLAUDE.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The cross-check cannot 'name both figures' when a constant is missing",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/tasks.md",
+      "line": 8,
+      "classification": "trivial_fix",
+      "action": "Task 2.2 and D3 say the cross-check fails naming the file and each constant its pattern did not find, and names both figures and their product when both are found and differ; the spec gains a scenario for the missing constant, tagged in task 2.2; the scenario counts follow (four).",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+          "orbit/changes/close/design.md",
+          "orbit/changes/close/proposal.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "fails naming both figures when either is missing",
+          "all three scenarios",
+          "requirement's three scenarios",
+          "the pattern finds no match"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+            "text": "A size report constant the test cannot find fails the suite"
+          },
+          {
+            "path": "orbit/changes/close/tasks.md",
+            "text": "each constant its pattern did not find"
+          }
+        ],
+        "searched": [
+          "both figures",
+          "three scenarios",
+          "no match"
+        ],
+        "scope": [],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The proposal states the looser 'never past the cap' rule and omits the no-raise-below-cap row",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/proposal.md",
+      "line": 18,
+      "classification": "trivial_fix",
+      "action": "The proposal's rule reads: no ceiling is raised to fit a body, below the cap or past it; the suite enforces the 20,000-character cap and review holds the rest.",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "never by raising a ceiling past the cap"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/proposal.md",
+            "text": "review holds the rest of this rule"
+          }
+        ],
+        "searched": [
+          "past the cap",
+          "raising a ceiling"
+        ],
+        "scope": [
+          "skill_body_convention.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The test's doc comment gives explore's line count as 345; the size report reads 344",
+      "marker_source": "internal-review",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "line": 15,
+      "classification": "trivial_fix",
+      "action": "Task 3.1 takes explore's line figure from the report (344), restates the doc comment's 'only moves DOWN in this program' as the requirement's never-raised rule, and renames the describe block to name the requirement. The test itself is edited at apply.",
+      "evidence": "npm run size:report: orbit-explore 19,984 chars, 344 lines.",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/tasks.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/tasks.md",
+            "text": "(344, where the comment says 345)"
+          }
+        ],
+        "searched": [
+          "345",
+          "R-rop-8",
+          "moves DOWN"
+        ],
+        "scope": [],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "All six findings of the fresh proposal pass resolved: the ceiling history's count corrected to fourteen, the requirement narrowed to 'never raised to fit a body' and its rows split between suite and review (Sal: B), every CLAUDE.md site the archive edits named, the missing-constant failure given its own scenario, the proposal's rule made general, and task 3.1 given explore's 344 lines.",
+  "iteration": 1,
+  "next_recommended": "/orbit:address-reviews close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "476bb54f59d36d6f14fcce8bce56ed11e6cf36ec",
+      "frozen": false,
+      "evidence": {
+        "files": [],
+        "share": null,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 0
+}

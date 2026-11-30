@@ -1,0 +1,220 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-11-30T02:37:15Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/review-system-2026-11-30T02-23-30Z.json",
+  "source_command": "review",
+  "source_token": "2026-11-30T02-23-30Z",
+  "latest_apply_token": "2026-11-30T02-16-09Z",
+  "external_reviewer": null,
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 0,
+    "suggestion": 3
+  },
+  "pushback_verification": "All three verified against current state: the hint at skill-body-budget.test.ts:78 was uncapped, conventions spec:1896 still names 664, and ceiling-history.md ended at 7ff9398a; none stale.",
+  "resolution_summary": {
+    "resolved": 3,
+    "stale_suppressed": 0,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "SUGGESTION",
+      "title": "The missing-ceiling message prescribes an uncapped ceiling, against design's Risks row and the new cap",
+      "marker_source": "internal-review",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "line": 78,
+      "classification": "trivial_fix",
+      "action": "capped the prescribed figure with Math.min(…, CAP) and named the cap in the message; added a case (a 10,000- and a 19,500-character body with no ceiling), shown failing with the hint uncapped",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "add one at its size plus 5% ("
+        ],
+        "introduced": [
+          {
+            "path": "test/core/templates/skill-body-budget.test.ts",
+            "text": "capped at ${CAP} (${Math.min(Math.ceil(text.length * 1.05), CAP)})"
+          },
+          {
+            "path": "test/core/templates/skill-body-budget.test.ts",
+            "text": "a body with no ceiling is told a ceiling of its size plus 5%, capped at the cap"
+          }
+        ],
+        "searched": [
+          "size plus 5%",
+          "capped at 20,000",
+          "has no character ceiling"
+        ],
+        "scope": [],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "orbit-conventions' edit-ledger row still names explore's line ceiling at 664 beside the new requirement's 'no body has a line ceiling of its own'",
+      "marker_source": "internal-review",
+      "file": "orbit/specs/orbit-conventions/spec.md",
+      "line": 1896,
+      "classification": "decision_required",
+      "action": "applied the ratified direction B: a MODIFIED delta of `An edit ledger holds every tightened body to its recorded text` in close's specs, the one clause saying the ceiling held until cut-explore-onboard deleted it, its six scenarios carried unchanged (their text tags in tightened-bodies.test.ts); fingerprint stamped and verified; proposal, design D6, Goals and Touchpoints follow",
+      "ratified_via": "chat",
+      "recommendation_fork": {
+        "detected": true,
+        "source": "structured",
+        "options_presented": [
+          {
+            "label": "A",
+            "body": "Leave the row as tighten-bodies' historical scope; the archive's G0 grade names it as a second known gap beside onboard's 'D-arc Stage D2' scenario."
+          },
+          {
+            "label": "B",
+            "body": "Qualify the row ('deleted at cut-explore-onboard') through a MODIFIED delta of `An edit ledger holds every tightened body to its recorded text`, in this change or a later one (the delta carries every scenario of that requirement)."
+          }
+        ],
+        "chosen": "B"
+      },
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/specs/orbit-conventions/spec.md",
+          "orbit/changes/close/proposal.md",
+          "orbit/changes/close/design.md"
+        ],
+        "flagged_not_applied": [
+          {
+            "path": "orbit/specs/orbit-conventions/spec.md",
+            "reason": "baseline spec; add a delta to your current change's specs/<capability>/spec.md to capture this ripple"
+          }
+        ]
+      },
+      "sweep": {
+        "retired": [
+          "664 follow `reduce-orbit-phase1`"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/specs/orbit-conventions/spec.md",
+            "text": "until `cut-explore-onboard` brought explore under the 500-line limit and deleted that ceiling"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "**D6 — The stale edit-ledger row is qualified here.**"
+          },
+          {
+            "path": "orbit/changes/close/proposal.md",
+            "text": "`orbit-conventions`: MODIFIED requirement"
+          }
+        ],
+        "searched": [
+          "664",
+          "line ceiling",
+          "An edit ledger holds every tightened body"
+        ],
+        "scope": [
+          "orbit/specs/orbit-skill-generation/spec.md",
+          "test/core/templates/tightened-bodies.test.ts"
+        ],
+        "kept": [
+          {
+            "path": "orbit/specs/orbit-conventions/spec.md",
+            "why": "the baseline keeps the old clause until the archive applies the MODIFIED delta"
+          }
+        ]
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The ceiling history stops at 7ff9398a and 4 commits; the apply commit caa95393 also edited the budget test",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/ceiling-history.md",
+      "line": 3,
+      "classification": "trivial_fix",
+      "action": "kept the comparison as orbit/changes/close/ceiling-history.mjs, re-ran it with the endpoint named (the working tree at HEAD 4d1aef20; 5 commits, caa95393 among them, 0 rises), and added its re-run before the move to design's At archive list",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/ceiling-history.mjs",
+          "orbit/changes/close/design.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "is not kept. To re-run it"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/ceiling-history.md",
+            "text": "kept beside this file, so the"
+          },
+          {
+            "path": "orbit/changes/close/ceiling-history.md",
+            "text": "| `caa95393` |"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "re-run before the change moves with"
+          }
+        ],
+        "searched": [
+          "ceiling-history",
+          "7ff9398a",
+          "against `HEAD`"
+        ],
+        "scope": [],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "Three of three resolved: the missing-ceiling hint capped at the cap, the stale edit-ledger row qualified through a MODIFIED delta of orbit-conventions (Sal chose B), and the ceiling history re-run from a script kept beside it with its endpoint named and a re-run at archive.",
+  "iteration": 4,
+  "next_recommended": "/orbit:address-reviews close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": true,
+      "evidence": {
+        "files": [],
+        "share": 0,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 0
+}
