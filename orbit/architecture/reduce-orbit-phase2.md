@@ -483,3 +483,9 @@ program text, `automate-dev-flow` included, is the ratifying session's.
   test. Every declared stage is now done. What remains is the closing `--as architecture` review and, at arc-done, the
   program PR (#47). `CLAUDE.md` now says so and, as D5 of `close`'s design set out, that `automate-dev-flow` resumes,
   going back to an architect session that rescopes it before any stage is proposed (R-rop2-3).
+- 2026-12-07 — Sal closed the program out without a closing `--as architecture` review ("skip it and close out"), after
+  asking what that review checks at close. Its six passes check the doc's own coherence (rulings, goals, stages,
+  sequencing, alternatives, read cost) and suit a program's opening more than its close. That this program's doc was
+  never architecture-reviewed, and that orbit suggests no such review before a program's first propose, is for
+  `automate-dev-flow`'s rescoping session (R-rop2-3) to take up. `CLAUDE.md` names the program complete and no program
+  live. The program PR (#47) is Sal's to flip to ready and merge.

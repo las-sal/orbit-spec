@@ -49,12 +49,12 @@ keeps its basic content in the body and moves its procedure to a reference file,
 the body names (the session's first run-summary emit, the end of apply or of a walk), keeps that moment and its command in the body
 and reads its reference there; `skill-body-budget.test.ts` holds each body's size.
 
-## Programs: one live
+## Programs: none live
 
-**`orbit/architecture/reduce-orbit-phase2.md`** (from 2026-11-20) is live, every declared stage done (`close` ratified
-2026-12-07); what remains is its closing architecture review and, at arc-done, the program PR (#47). It is the second
-reduction phase, opened the day
-phase 1 merged, at Sal's direction ahead of `automate-dev-flow` (R-rop2-1). It takes up what phase 1 left (its R-rop-15,
+**`orbit/architecture/reduce-orbit-phase2.md`** (2026-11-20 to 2026-12-07, closed by PR #47) is complete, every declared
+stage done (`close` ratified 2026-12-07). Sal closed it out without a closing architecture review. It was the second
+reduction phase, opened the day phase 1 merged, at Sal's direction ahead of `automate-dev-flow` (R-rop2-1). It took up
+what phase 1 left (its R-rop-15,
 R-rop-18, R-rop-19): every body fitting the 5,000 tokens kept after a compaction, the cuts graded by a replay set, the
 rewording held back, and explore's and onboard's own text. Its first stage, `replay-set`, shipped on 2026-11-23: the
 replay set under `replay/` (`npm run replay`, every run Sal-started and billed; `npm run replay:compare` against the
@@ -118,7 +118,7 @@ per stage. The narrative it carried until 2026-10-13 — the fork program, the D
 
 ## Source of truth for the plan
 
-- `orbit/architecture/reduce-orbit-phase2.md` — the live program (above: the second reduction phase).
+- `orbit/architecture/reduce-orbit-phase2.md` — the latest program (complete, PR #47; above: the second reduction phase).
 - `orbit/architecture/reduce-orbit-phase1.md` — the previous program (complete, PR #46; above: slimmer skill bodies), with
   its brief `reduce-orbit-phase1-brief.md`.
 - `orbit/architecture/automate-dev-flow.md` — the program that resumes, rescoped first (above: settings, seam-chaining, the driver, a trial elsewhere).
@@ -185,7 +185,7 @@ body.
 
 ## When in doubt
 
-- The fork plan's decisions remain citable — `orbit/architecture/fork-and-orbify.md` (program complete); the D-arc that followed it is `orbit/architecture/d-arc-arbitered-flow.md` (also complete — historical record). The previous program is `orbit/architecture/clean-up-review-cycle.md`, its stages all closed; read its Premise, Goals, Rulings index and "Carried at close" table, never the whole doc. The docs program that followed is `orbit/architecture/update-gh-documentation.md` (complete). The program after it, `orbit/architecture/refine-documentation-and-architect.md`, is complete too. The latest, `orbit/architecture/propose-reads-specs.md`, is complete as well (its measurement moved to issue #32). `orbit/architecture/reduce-orbit-phase1.md` is complete (PR #46). The live program is `orbit/architecture/reduce-orbit-phase2.md`, every declared stage done; `orbit/architecture/automate-dev-flow.md` resumes, rescoped first in an architect session (R-rop2-3). `orbit architecture status` gives every doc's position.
+- The fork plan's decisions remain citable — `orbit/architecture/fork-and-orbify.md` (program complete); the D-arc that followed it is `orbit/architecture/d-arc-arbitered-flow.md` (also complete — historical record). The previous program is `orbit/architecture/clean-up-review-cycle.md`, its stages all closed; read its Premise, Goals, Rulings index and "Carried at close" table, never the whole doc. The docs program that followed is `orbit/architecture/update-gh-documentation.md` (complete). The program after it, `orbit/architecture/refine-documentation-and-architect.md`, is complete too. The latest, `orbit/architecture/propose-reads-specs.md`, is complete as well (its measurement moved to issue #32). `orbit/architecture/reduce-orbit-phase1.md` is complete (PR #46). `orbit/architecture/reduce-orbit-phase2.md` is complete as well (PR #47). No program is live: `orbit/architecture/automate-dev-flow.md` resumes, rescoped first in an architect session (R-rop2-3). `orbit architecture status` gives every doc's position.
 - Engine behavior is defined in the vendored TypeScript under `src/` (the architecture doc maps it).
 - Keep tests green: run `npm test` before and after substantive changes; the green baseline is the
   contract.
