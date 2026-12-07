@@ -348,7 +348,7 @@ the compaction limit as the delta names it (R-rop-18). The verification pass fou
 ### Stage close — measure the program against its goals
 
 Depends-on: cut-review-walk, cut-propose-archive, cut-explore-onboard
-Complete: [ ]
+Complete: [x] 2026-12-07 (Sal)
 
 The size report against G1 for every body, the ceilings at their final sizes, and the goals graded; then
 `automate-dev-flow` returns to architecture to be rescoped (R-rop2-3).
@@ -476,3 +476,10 @@ program text, `automate-dev-flow` included, is the ratifying session's.
 
   Both exit criteria are met. `close` awaits Sal's ratification. When it is ratified, `automate-dev-flow` goes back to
   architecture to be rescoped (R-rop2-3), and the program PR (#47) goes to arc-done.
+- 2026-12-07 — Architect session after `close`'s archive (`16783d21`). Sal ratified it: G0 to G3 graded in the entry
+  above, and every generated body within 5,000 estimated tokens. G3's unmarked entry (explore's sixth move) was named
+  in the offer. CI on `16783d21` (run 47914265619) had passed lint, its test legs still running, when Sal ratified. The
+  commit edits no source or test, and `8eab148f`'s run passed Linux, with macOS failing only the known zsh-completion
+  test. Every declared stage is now done. What remains is the closing `--as architecture` review and, at arc-done, the
+  program PR (#47). `CLAUDE.md` now says so and, as D5 of `close`'s design set out, that `automate-dev-flow` resumes,
+  going back to an architect session that rescopes it before any stage is proposed (R-rop2-3).
