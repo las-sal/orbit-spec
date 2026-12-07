@@ -1,8 +1,8 @@
 # Ceiling history — `close` (reduce-orbit-phase2, G2)
 
-Generated 2026-11-30T02:36:33Z by `orbit/changes/close/ceiling-history.mjs` (kept beside this file, so the
+Generated 2026-12-07T20:36:34Z by `orbit/changes/close/ceiling-history.mjs` (kept beside this file, so the
 comparison can be re-run): every ceiling in `CHARACTER_CEILING` and `LINE_CEILING` at `e2eabb02` (phase 1's merge) compared
-with each commit that edited `test/core/templates/skill-body-budget.test.ts` since (5 commits) and with the endpoint, the working tree (HEAD 4d1aef20, the test edited since).
+with each commit that edited `test/core/templates/skill-body-budget.test.ts` since (6 commits) and with the endpoint, HEAD (8eab148f, the working tree clean).
 Each map is parsed from its literal's `'<dir>': <n>` entries. A **rise** is a ceiling higher than at the step before it.
 
 ## Per step
@@ -14,7 +14,7 @@ Each map is parsed from its literal's `'<dir>': <n>` entries. A **rise** is a ce
 | `e48afb0e` | 2026-11-25 | orbit-apply-change 15591→14876, orbit-sync-specs 6597→6573, orbit-archive-change 29573→20000, orbit-onboard 23567→23562, orbit-propose 33523→19386 | — | — | orbit-bulk-archive-change 25585 |
 | `5efa3775` | 2026-11-27 | orbit-explore 49997→20000, orbit-new-change 4874→4797, orbit-continue-change 8248→8172, orbit-apply-change 14876→14818, orbit-ff-change 11200→11123, orbit-sync-specs 6573→6497, orbit-verify-change 12803→12726, orbit-onboard 23562→20000, orbit-propose 19386→19309, orbit-audit-drift 19840→19764, orbit-architect 15601→15525 | — | — | orbit-explore (lines) 664 |
 | `caa95393` | 2026-11-29 | — | — | — | — |
-| working tree | — | — | — | — | — |
+| `8eab148f` | 2026-11-29 | — | — | — | — |
 
 ## `e2eabb02` against the endpoint
 

@@ -357,6 +357,26 @@ Exit criteria:
 - G0 to G3 graded, each with its evidence, in the status log.
 - Every generated body at most 5,000 estimated tokens, or a ruling of Sal's for each that is not.
 
+Shipped as (2026-12-07; archived as `orbit/changes/archive/2026-12-07-close/`; the charter stands, and the grading is
+in the status log's entry of this date). G1 outlives the program as `orbit-skill-generation`'s `Every generated skill
+body fits what a compaction keeps`: every generated body at most 5,000 estimated tokens, measured as the size report
+measures it, so at most 20,000 characters. The suite holds four of its rows. It fails on a body over its ceiling, on a
+ceiling over 20,000 characters, and on a body over 500 lines, and it fails when either of the size report's two
+constants differs from the test's own. Each constant is read from exactly one live declaration, comments taken out, so
+a commented-out figure cannot stand in for a changed one. The hint printed for a body with no ceiling is capped at
+20,000 characters. Review holds the last two rows: a breach is fixed by moving procedure to a reference file, and no
+ceiling is raised to fit a body, below the cap or past it. Lowering a ceiling when its body shrinks is not carried past
+the program (Sal, at the proposal's walk). `orbit-conventions`' `An edit ledger holds every tightened body to its
+recorded text` now says explore's line ceiling held at 664 until `cut-explore-onboard` deleted it (Sal, at the system
+walk). The budget test's two stale ceiling comments were corrected, and the size report's header and
+`skill_body_convention.md`'s budget bullet now name the requirement. No body text was edited. `npm run size:report` at
+archive reads every body within, from new-change at 1,142 estimated tokens to explore at 4,996. The ceiling history,
+re-run at archive (`ceiling-history.md` beside its script in the archived change), finds no rise across the six
+commits that edited the budget test since `e2eabb02`. Both review cycles ran as blind pairs, and the verification pass
+found all six of the system walk's resolutions landed. Its one suggestion, a fingerprint stamp missing from a walk
+record, was walked. `CLAUDE.md` records that `close` shipped and the program awaits ratification. The rest of its
+program text, `automate-dev-flow` included, is the ratifying session's.
+
 ## Considered & out
 
 - **2026-11-20 — No replay set, phase 2's cuts judged by tests, structural rules and real sessions:** cheapest, but the
@@ -424,3 +444,35 @@ Exit criteria:
   to a reference, so the inventory does not reopen. CI run 46050432669 on `acd4fb81`: lint and the Linux leg passed;
   macOS failed the known zsh-completion test and `pr/commit.test.ts`'s ignore-rule case, both red before this stage
   (run 45872674537 on `a71057ea`) and neither touched by it. Every cut stage is now complete; `close` is next.
+- 2026-12-07 — `close` archived (`orbit/changes/archive/2026-12-07-close/`). The program's goals, graded at archive:
+  - **G0 — met, with one named gap.** Three removals, each Sal's ruling citing its evidence and each named in its
+    stage's Shipped as: bulk-archive (R-rop2-11, `cut-propose-archive`), address-reviews' batch mode and the blind-pair
+    disagreement test (R-rop2-12, `cut-review-walk`), and explore's illustrative upstream text (R-rop2-13,
+    `cut-explore-onboard`). Every other body edit is named in the cut ledger, whose undo reproduces each recorded body.
+    Every baseline change went through a named delta, and the full suite passes at archive (220 files, 4,553 tests).
+    The gap: `orbit-onboard`'s `Enumerates orbit-distinctive layers` scenario still names "D-arc Stage D2", which
+    onboard's body omits under `Tightened bodies carry no provenance`. The scenario is met in substance and its text
+    stays (Sal, 2026-11-28).
+  - **G1 — met.** `npm run size:report` at archive: all fourteen bodies within 5,000 estimated tokens. Explore 4,996,
+    address-reviews 4,972, review 4,969, archive 4,859, propose 4,598 and onboard 4,988, against 11,904, 10,921, 9,602,
+    7,041, 8,221 and 5,678 at `e2eabb02`; bulk-archive (6,092) removed. The rule is now a baseline requirement (above).
+  - **G2 — met.** The ceiling history (`ceiling-history.md`, re-run at archive) compares every ceiling at `e2eabb02`
+    with each of the six commits that edited the budget test since: no rise. Every surviving character ceiling is
+    lower at the endpoint, and two ceilings were deleted, bulk-archive's with its workflow and explore's 664-line
+    ceiling. The budget test ran in the suite and the size report in CI's Linux leg throughout. On `8eab148f`
+    (run 46345236590) lint and Linux passed; macOS failed only the zsh-completion test, red since `e2eabb02` and open
+    outside this program.
+  - **G3 — met, with one entry unmarked.** No cut list entry was postulated major, so none was replayed (R-rop2-10).
+    Each cut stage's Shipped as names its edits against the inventory's lists. `cut-review-walk` applied its two
+    lists and R-rop2-14's chain-end move, which was D-inv-2 settled at its propose. `cut-propose-archive` applied its
+    two lists and the bulk-archive removal; its Shipped as records that D-inv-4's premise does not hold, since the
+    replay set's `propose` case grades the moved Step 0d, and the case was not run. `cut-explore-onboard` applied its
+    lists, the removals and D-inv-2's bullet. One edit landed outside the inventory: explore's sixth move (E4, the
+    Decisions-entry prose to `references/decision-entries.md`), chosen by Sal at apply when explore stayed 914
+    characters over. It is a move to a reference read at a named moment, before the session's first Decisions entry,
+    with the production fence kept in the body. That is the kind G3 lets land without a replay, but its stage's trail
+    records no replay mark for it either way. The walk repairs after each blind pair corrected where a moved read
+    lands or what a line says, and added no cut. The replay baseline (`replay/results/`) is available to run.
+
+  Both exit criteria are met. `close` awaits Sal's ratification. When it is ratified, `automate-dev-flow` goes back to
+  architecture to be rescoped (R-rop2-3), and the program PR (#47) goes to arc-done.

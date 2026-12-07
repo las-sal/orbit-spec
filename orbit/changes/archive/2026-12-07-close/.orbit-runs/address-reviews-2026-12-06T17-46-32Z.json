@@ -1,0 +1,93 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-12-06T17:46:32Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/review-system-2026-11-30T18-50-19Z.json",
+  "source_command": "review",
+  "source_token": "2026-11-30T18-50-19Z",
+  "latest_apply_token": "2026-11-30T02-16-09Z",
+  "external_reviewer": null,
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 0,
+    "suggestion": 1
+  },
+  "pushback_verification": "The one finding verified against current state: the stamp is at .openspec.yaml:7-9, fingerprint --check verifies it, and the F2 entry of address-reviews-2026-11-30T02-37-15Z still omits the file from ripple_cascade.applied; not stale.",
+  "resolution_summary": {
+    "resolved": 1,
+    "stale_suppressed": 0,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "SUGGESTION",
+      "title": "The base_fingerprints stamp in .openspec.yaml is outside every walk entry's edit record",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/.openspec.yaml",
+      "line": 7,
+      "classification": "trivial_fix",
+      "action": "recorded here, as the finding recommends, with no file edit: the base_fingerprints stamp for orbit-conventions / \"An edit ledger holds every tightened body to its recorded text\" (.openspec.yaml:7-9) is the edit of the F2 entry of address-reviews-2026-11-30T02-37-15Z, landed in the walk commit 8eab148f; that log stays as written",
+      "evidence": "orbit fingerprint close --check: 1 verified, 0 diverged, 0 unverified, 0 missing; git log -- orbit/changes/close/.openspec.yaml: 2d78bdbc (propose), 8eab148f (the walk commit, +3 lines)",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [],
+        "introduced": [],
+        "searched": [
+          "base_fingerprints",
+          "fingerprint stamped"
+        ],
+        "scope": [
+          "orbit/changes/close/.orbit-runs/address-reviews-2026-11-30T02-37-15Z.json"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "One of one resolved with no file edit: this entry records what the earlier walk entry left out, that the orbit-conventions base_fingerprints stamp in .openspec.yaml (committed in 8eab148f) is F2's edit, verified by orbit fingerprint close --check.",
+  "iteration": 6,
+  "next_recommended": "/orbit:archive close — user-invoked",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": true,
+      "evidence": {
+        "files": [],
+        "share": 0,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 0
+}

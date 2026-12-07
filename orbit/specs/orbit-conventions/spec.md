@@ -1893,7 +1893,7 @@ change's archive (RG0):
 | a test tagged to a scenario this change modifies | follows the modified scenario |
 | the decision-writing parity test | follows the restructured form, the constant held byte-equal in fourteen bodies until `records-by-setting` moved it to their references |
 | `skill-templates-parity.test.ts`' per-body hashes | re-recorded, as for any template edit |
-| `skill-body-budget.test.ts`' ceilings | each lowered to its body's new size plus 5% as a named edit, or kept where that would exceed it; explore's line ceiling and the assertion holding it at 664 follow `reduce-orbit-phase1`'s R-rop-8 and RG3 as amended to 669, the one rise |
+| `skill-body-budget.test.ts`' ceilings | each lowered to its body's new size plus 5% as a named edit, or kept where that would exceed it; explore's line ceiling and the assertion holding it at 664 followed `reduce-orbit-phase1`'s R-rop-8 and RG3 as amended to 669, the one rise, until `cut-explore-onboard` brought explore under the 500-line limit and deleted that ceiling, so no body has a line ceiling of its own (`orbit-skill-generation`'s `Every generated skill body fits what a compaction keeps`) |
 | an assertion pinning removed text that fits none of the rows above | stops the edit: it is raised, not edited to pass |
 
 The second table is sourced from a grep of `test/` for each removed string, the strings taken from the ledger's pairs.

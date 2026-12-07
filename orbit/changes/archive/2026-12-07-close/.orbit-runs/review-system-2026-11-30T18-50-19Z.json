@@ -1,0 +1,132 @@
+{
+  "command": "review",
+  "timestamp": "2026-11-30T18:50:19Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "mode": "system",
+  "reviewer_class": "in-context",
+  "depth": "full",
+  "flags": {
+    "parallel": false,
+    "focus": null,
+    "strict": false,
+    "fresh": false,
+    "mark": false,
+    "skip_verify": false
+  },
+  "scorecard": {
+    "completeness": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 1
+    },
+    "correctness": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 0
+    },
+    "coherence": {
+      "critical": 0,
+      "warning": 0,
+      "suggestion": 0
+    }
+  },
+  "findings": [
+    {
+      "pass": "1",
+      "severity": "SUGGESTION",
+      "dimension": "completeness",
+      "file": "orbit/changes/close/.openspec.yaml",
+      "line": 7,
+      "title": "The base_fingerprints stamp in .openspec.yaml is outside every walk entry's edit record",
+      "recommendation": "Nothing to fix in the file: the stamp is the one the edit-ledger delta needs and `orbit fingerprint close --check` verifies it. The gap is in the record: the F2 entry's action says the fingerprint was stamped, but its ripple_cascade.applied does not list .openspec.yaml. List it there in a later walk's record if one is written; otherwise leave it."
+    }
+  ],
+  "stale_suppressed": [],
+  "commentary": "A verification of the two walks after the blind pair, read against the committed state at 8eab148f. Each of the six resolved entries was graded over its file, its applied ripples and its sweep scope. The capped hint: present at skill-body-budget.test.ts:79 and held by the new case, which expects 10500 and 20000. The comment-stripping cross-check: present, with codex's own form (a commented 5000 over a live 4_000), a commented original over a live 4000 and a doubled declaration among its mutations; the size report's header names the one-live-line form, and design D3 says the same. The edit-ledger delta: `validate close` passes and `orbit fingerprint close --check` verifies the one block; its clause now says the 664 ceiling held until cut-explore-onboard deleted it; D6, the Goals bullet, Touchpoints and the proposal's Modified Capabilities agree. The edit-ledger row's convergence with codex was walked once, in the fresh log. The paused-program sites: D5 names both, CLAUDE.md:119 and the When in doubt clause. The ceiling history: the script re-run now gives 6 commits (8eab148f, the walk commit, added) and still no ceiling higher; the file in the change shows the endpoint at HEAD 4d1aef20, and design's At archive list re-runs it before the move, so the stale endpoint is expected. The CLAUDE.md handoff: D5, At archive, Touchpoints and the proposal all say the archive edits only phase 2's paragraph and the ratification session writes the rest, the two paused-program sites included. No change document still says 'none live' at archive or 'phase 2 is done'. The close stage's own declaration in the program doc says nothing about CLAUDE.md, so it needs no edit. Both budget-related test files pass (40 tests). The full suite passed (4553) before the walk commit, on the same tree. One small thing: design.md:62 runs past the file's usual wrap width.",
+  "passes_run": [
+    "1",
+    "2",
+    "3"
+  ],
+  "passes_skipped": [
+    "0: a whole-change pass, not run on a verification pass",
+    "4: no perspectives defined",
+    "5: no critical paths defined",
+    "6: a whole-project pass, not run on a verification pass",
+    "reading: nothing selected"
+  ],
+  "verification": [
+    {
+      "title": "The missing-ceiling message prescribes an uncapped ceiling, against design's Risks row and the new cap",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "verdict": "landed"
+    },
+    {
+      "title": "orbit-conventions' edit-ledger row still names explore's line ceiling at 664 beside the new requirement's 'no body has a line ceiling of its own'",
+      "file": "orbit/specs/orbit-conventions/spec.md",
+      "verdict": "landed"
+    },
+    {
+      "title": "The ceiling history stops at 7ff9398a and 4 commits; the apply commit caa95393 also edited the budget test",
+      "file": "orbit/changes/close/ceiling-history.md",
+      "verdict": "landed"
+    },
+    {
+      "title": "A commented-out constant can mask a change to the report’s live threshold",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "verdict": "landed"
+    },
+    {
+      "title": "The archive handoff declares the program complete before ratification",
+      "file": "orbit/changes/close/design.md",
+      "verdict": "landed"
+    },
+    {
+      "title": "The archive edit list misses a second paused-program reference",
+      "file": "CLAUDE.md",
+      "verdict": "landed"
+    }
+  ],
+  "final_assessment": "0 critical, 0 warning, 1 suggestion.",
+  "decision_records_owed": [],
+  "pass_genre": "VERIFICATION",
+  "verified_walks": [
+    "2026-11-30T02-37-15Z",
+    "2026-11-30T02-53-28Z"
+  ],
+  "iteration": 3,
+  "next_recommended": "/orbit:address-reviews close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": true,
+      "evidence": {
+        "files": [],
+        "share": 0,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ]
+}
