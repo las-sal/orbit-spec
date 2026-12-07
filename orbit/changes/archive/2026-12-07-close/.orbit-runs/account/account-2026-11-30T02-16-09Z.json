@@ -1,0 +1,24 @@
+{
+  "command": "account",
+  "timestamp": "2026-11-30T02:16:09Z",
+  "change": "close",
+  "model": "claude-opus-5-5",
+  "built": "G1 now outlives the program. A new baseline requirement in orbit-skill-generation says every generated skill body stays at or under the 5,000 estimated tokens a compaction keeps, measured as the size report measures it (20,000 characters). The budget test now fails when any body's ceiling is over 20,000 characters, naming the body, and when the size report's two figures (tokens kept, characters per token) differ from the test's, each compared on its own. Each new check was shown failing on a deliberately broken copy. Two stale size figures in the test's comments were corrected, and the test, the size report and skill_body_convention.md name the requirement. The ceiling history since phase 1's merge, saved with the change, shows no ceiling rising.",
+  "seams": "None.",
+  "deviations": "None.",
+  "defines": [
+    {
+      "term": "budget test",
+      "definition": "the test in the suite that renders every skill body and fails when one is over its size limits"
+    },
+    {
+      "term": "ceiling",
+      "definition": "a body's own size limit in characters, held by the budget test"
+    },
+    {
+      "term": "size report",
+      "definition": "`npm run size:report`, which prints every body's size against the 5,000 tokens and never fails"
+    }
+  ],
+  "detail": "test/core/templates/skill-body-budget.test.ts: CAP = KEPT_AFTER_COMPACTION * CHARS_PER_TOKEN, capFailures(), sizeReportFailures() over the report source (anchored `^const NAME = (\\d+);$`), three new cases plus the existing in-budget case tagged with the four scenarios; describe block renamed. No ceiling value changed. scripts/skill-size-report.mjs: header comment only. orbit/changes/close/ceiling-history.md: 4 commits since e2eabb02, 0 rises, 0 ceilings higher at HEAD."
+}

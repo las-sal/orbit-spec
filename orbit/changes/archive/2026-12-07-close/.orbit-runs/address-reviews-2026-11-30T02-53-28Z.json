@@ -1,0 +1,222 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-11-30T02:53:28Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/external-system-2026-11-30T02-23-49Z.md",
+  "source_command": null,
+  "source_token": "2026-11-30T02-23-49Z",
+  "latest_apply_token": "2026-11-30T02-16-09Z",
+  "external_reviewer": "GPT-6",
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 2,
+    "suggestion": 2
+  },
+  "pushback_verification": "All four verified against current state: the regex matched a declaration inside a block comment, D5 had the archive write \"none live\" while close's Complete slot stays open until ratification, CLAUDE.md:119 was absent from D5, and the ceiling-history endpoint converged with the fresh pass.",
+  "resolution_summary": {
+    "resolved": 3,
+    "stale_suppressed": 1,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "WARNING",
+      "title": "A commented-out constant can mask a change to the report’s live threshold",
+      "marker_source": "external",
+      "file": "test/core/templates/skill-body-budget.test.ts",
+      "line": 113,
+      "classification": "trivial_fix",
+      "action": "sizeReportFailures takes comments out first and reads each constant from exactly one live declaration (more than one fails); added codex's case (a commented 5000 over a live 4_000 fails as not found) and a commented original over a live 4000 (fails as differing) and a doubled declaration; shown failing with the comment stripping removed and with codex's form in the real report",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/design.md",
+          "scripts/skill-size-report.mjs"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "pattern does not find, and names",
+          "<digits>;`, so keep that form"
+        ],
+        "introduced": [
+          {
+            "path": "test/core/templates/skill-body-budget.test.ts",
+            "text": "const withoutComments = (source: string): string =>"
+          },
+          {
+            "path": "test/core/templates/skill-body-budget.test.ts",
+            "text": "the budget test reads exactly one"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "after taking its comments out"
+          },
+          {
+            "path": "scripts/skill-size-report.mjs",
+            "text": "outside any comment, so keep that form"
+          }
+        ],
+        "searched": [
+          "anchored pattern",
+          "keep that form",
+          "const <NAME> = <digits>"
+        ],
+        "scope": [
+          "orbit/changes/close/specs/orbit-skill-generation/spec.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The archive handoff declares the program complete before ratification",
+      "marker_source": "external",
+      "file": "orbit/changes/close/design.md",
+      "line": 85,
+      "classification": "decision_required",
+      "action": "applied the ratified direction A: D5 has the archive write in CLAUDE.md only phase 2's paragraph (close shipped, goals graded, ratification pending), and the architect session that ratifies close write the rest, as phase 1's did (7ebba105); At archive list, Touchpoints and the proposal follow",
+      "ratified_via": "chat",
+      "resolution": "A — follow phase 1's pattern: at archive CLAUDE.md says close shipped and awaits Sal's ratification, the program still live and automate-dev-flow still paused; the ratification session writes every stage done, automate-dev-flow back to architecture to be rescoped (R-rop2-3) and the arc-done PR remaining; 'none live' once the program is complete",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/proposal.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "records that phase 2 is done",
+          "is edited at every site D5 names",
+          "every site naming phase 2 live (D5)",
+          "which becomes `## Programs: none live`"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "as phase 1's did (`7ebba105`)"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "phase 2's paragraph only, as D5 says"
+          },
+          {
+            "path": "orbit/changes/close/proposal.md",
+            "text": "awaits Sal's ratification"
+          }
+        ],
+        "searched": [
+          "none live",
+          "phase 2 live",
+          "phase 2 is done",
+          "CLAUDE.md"
+        ],
+        "scope": [
+          "CLAUDE.md",
+          "orbit/architecture/reduce-orbit-phase2.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The archive edit list misses a second paused-program reference",
+      "marker_source": "external",
+      "file": "CLAUDE.md",
+      "line": 119,
+      "classification": "trivial_fix",
+      "action": "named in D5 among the sites the ratification session writes: the Source of truth entry calling automate-dev-flow \"the paused program\", and the When in doubt clause (CLAUDE.md:183) saying it \"is paused until it is done\", found by the same search",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/design.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "calling it \"the paused program\""
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "saying it \"is paused until it is done\""
+          }
+        ],
+        "searched": [
+          "paused",
+          "live program",
+          "one live"
+        ],
+        "scope": [],
+        "kept": []
+      },
+      "ripple_miss_of": {
+        "walk": "2026-11-28T16-18-46Z",
+        "title": "The archive's CLAUDE.md edit is scoped to the program paragraph, but four other lines name phase 2 live",
+        "file": "orbit/changes/close/design.md",
+        "kind": "query"
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The ceiling history stops before the change’s own budget-test edit",
+      "marker_source": "external",
+      "file": "orbit/changes/close/ceiling-history.md",
+      "line": 5,
+      "classification": "stale",
+      "action": "converged with the fresh pass's finding at ceiling-history.md:3, walked in its log",
+      "evidence": "resolved in address-reviews-2026-11-30T02-37-15Z (the earlier pass's log): the history re-run names its endpoint and lists caa95393",
+      "outcome": "stale"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "Three resolved and one stale: the cross-check now reads only a live declaration, once (codex's mutation added and shown caught); the archive writes in CLAUDE.md only that close shipped and awaits ratification, the ratification session the rest (Sal chose A), with the two paused-program sites named; the ceiling-history finding converged with the fresh pass's and was walked there.",
+  "iteration": 5,
+  "next_recommended": "/orbit:review --as system close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "7ff9398ad6fdfc1ffde925525c90ef710c9ab336",
+      "frozen": true,
+      "evidence": {
+        "files": [],
+        "share": 0,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 1
+}

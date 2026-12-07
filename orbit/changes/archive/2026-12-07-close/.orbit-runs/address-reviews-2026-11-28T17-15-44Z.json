@@ -1,0 +1,284 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-11-28T17:15:44Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/external-proposal-2026-11-28T04-13-39Z.md",
+  "source_command": null,
+  "source_token": "2026-11-28T04-13-39Z",
+  "latest_apply_token": null,
+  "external_reviewer": "GPT-6",
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 5,
+    "suggestion": 2
+  },
+  "pushback_verification": "All seven verified against current state. Two stale: the repair-rule wording and the twelve/fourteen count were fixed by the fresh pass's walk (address-reviews-2026-11-28T16-18-46Z).",
+  "resolution_summary": {
+    "resolved": 5,
+    "stale_suppressed": 2,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "WARNING",
+      "title": "Equal products can hide drift in both report settings",
+      "marker_source": "external",
+      "file": "orbit/changes/close/design.md",
+      "line": 55,
+      "classification": "trivial_fix",
+      "action": "The cross-check compares each of the report's two constants with the test's own (5,000 tokens, 4 characters a token), not their product: D3, spec row 4, the third scenario, task 2.2 (a new mutation at 4,000 tokens and 5 characters) and the proposal say so.",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+          "orbit/changes/close/tasks.md",
+          "orbit/changes/close/proposal.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "names both figures when their product differs",
+          "multiply to the test's cap",
+          "constants disagree"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "Each constant is compared, not their product"
+          },
+          {
+            "path": "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+            "text": "even when their product still equals the cap"
+          },
+          {
+            "path": "orbit/changes/close/tasks.md",
+            "text": "4,000 tokens at 5 characters a token"
+          }
+        ],
+        "searched": [
+          "product",
+          "multiply",
+          "disagree"
+        ],
+        "scope": [
+          "scripts/skill-size-report.mjs"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The archive grading has no durable handoff",
+      "marker_source": "external",
+      "file": "orbit/changes/close/tasks.md",
+      "line": 3,
+      "classification": "trivial_fix",
+      "action": "Task 1.1 saves the ceiling history to ceiling-history.md in the change; design.md gains an At archive list (the evidence, the Shipped as and status-log grading, the CLAUDE.md sites, both documents included in the archive tail), as cut-explore-onboard's design carried one; no at-archive task, since it would hold the apply gate.",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/design.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "keep its output for the archive's G2 grade"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/tasks.md",
+            "text": "ceiling-history.md"
+          },
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "## At archive"
+          }
+        ],
+        "searched": [
+          "keep its output",
+          "at archive",
+          "At archive"
+        ],
+        "scope": [
+          "orbit/changes/archive/2026-11-27-cut-explore-onboard/design.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The G0 evidence plan overlooks a known baseline discrepancy",
+      "marker_source": "external",
+      "file": "orbit/changes/close/design.md",
+      "line": 73,
+      "classification": "decision_required",
+      "action": "D5's G0 row names the gap: orbit-onboard's 'Enumerates orbit-distinctive layers' scenario still names \"D-arc Stage D2\", which onboard's body omits under orbit-conventions' 'Tightened bodies carry no provenance'; the scenario is met in substance and its text stays. No delta.",
+      "ratified_via": "chat",
+      "resolution": "a — no delta; the G0 grade names the gap and cites Tightened bodies carry no provenance (over B, a MODIFIED orbit-onboard delta dropping the tag).",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": [
+          {
+            "path": "orbit/specs/orbit-onboard/spec.md",
+            "reason": "baseline spec; Sal chose no delta (A): the scenario text stays"
+          }
+        ]
+      },
+      "sweep": {
+        "retired": [],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "one named gap"
+          }
+        ],
+        "searched": [
+          "D-arc Stage D2",
+          "Tightened bodies carry no provenance"
+        ],
+        "scope": [
+          "orbit/specs/orbit-onboard/spec.md",
+          "orbit/specs/orbit-conventions/spec.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The proposed G3 evidence covers inventory entries and misses later edits",
+      "marker_source": "external",
+      "file": "orbit/changes/close/design.md",
+      "line": 76,
+      "classification": "trivial_fix",
+      "action": "D5's G3 row reconciles the edits each cut stage's Shipped as names with the inventory's list, and names every edit that landed outside it (explore's sixth move, the cut taken at cut-explore-onboard's propose) with its replay judgement under R-rop2-10, read from that stage's trail.",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "named with its replay judgement under R-rop2-10"
+          }
+        ],
+        "searched": [
+          "sixth move",
+          "not on the inventory",
+          "taken at propose"
+        ],
+        "scope": [
+          "orbit/architecture/reduce-orbit-phase2.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    },
+    {
+      "severity": "WARNING",
+      "title": "The ceiling repair rule reads differently across the artifacts",
+      "marker_source": "external",
+      "file": "orbit/changes/close/specs/orbit-skill-generation/spec.md",
+      "line": 17,
+      "classification": "stale",
+      "action": "No edit: already fixed by the fresh pass walk address-reviews-2026-11-28T16-18-46Z (its spec.md:8 and proposal.md:18 entries).",
+      "evidence": "spec.md's breach row reads 'never by raising a ceiling, below the cap or past it'; the next row names the 20,000 cap as the part the suite enforces; proposal.md:18 states the same general rule. Fixed in address-reviews-2026-11-28T16-18-46Z.",
+      "outcome": "stale"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The ceiling history understates the number of reductions",
+      "marker_source": "external",
+      "file": "orbit/changes/close/design.md",
+      "line": 22,
+      "classification": "stale",
+      "action": "No edit: already fixed by the fresh pass walk address-reviews-2026-11-28T16-18-46Z (its design.md:23 entry).",
+      "evidence": "design.md's Context says all fourteen surviving ceilings are lower and names both deletions. Fixed in address-reviews-2026-11-28T16-18-46Z.",
+      "outcome": "stale"
+    },
+    {
+      "severity": "SUGGESTION",
+      "title": "The comment-edit scope differs between the proposal and the checklist",
+      "marker_source": "external",
+      "file": "orbit/changes/close/tasks.md",
+      "line": 13,
+      "classification": "trivial_fix",
+      "action": "Task 3.1 corrects only figures a comment presents as current; a dated measurement (a previous ceiling, a size at a named stage or walk) stays as written.",
+      "ripple_cascade": {
+        "applied": [],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "every other ceiling comment whose figure differs"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/tasks.md",
+            "text": "a dated measurement (a previous ceiling"
+          }
+        ],
+        "searched": [
+          "ceiling comment",
+          "stale ceiling comments"
+        ],
+        "scope": [
+          "test/core/templates/skill-body-budget.test.ts"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "All seven codex findings closed: five by edits (each size report constant compared on its own, the archive grading given an evidence file and an At archive list, G0's onboard provenance gap named in its grade (Sal: A, no delta), G3's off-inventory edits reconciled, task 3.1's sweep kept to current figures) and two stale, already fixed by the fresh pass's walk.",
+  "iteration": 2,
+  "next_recommended": "/orbit:review --as proposal close",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "476bb54f59d36d6f14fcce8bce56ed11e6cf36ec",
+      "frozen": false,
+      "evidence": {
+        "files": [],
+        "share": null,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 0
+}

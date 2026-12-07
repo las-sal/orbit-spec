@@ -1,0 +1,103 @@
+{
+  "command": "address-reviews",
+  "timestamp": "2026-11-28T18:39:28Z",
+  "change": "close",
+  "kind": "editorial",
+  "model": "claude-opus-5-5",
+  "source": "auto-discovered",
+  "source_path": "orbit/changes/close/.orbit-runs/review-proposal-2026-11-28T18-27-59Z.json",
+  "source_command": "review",
+  "source_token": "2026-11-28T18-27-59Z",
+  "latest_apply_token": null,
+  "external_reviewer": null,
+  "walk_mode": "per_finding",
+  "input_findings_summary": {
+    "critical": 0,
+    "warning": 1,
+    "suggestion": 0
+  },
+  "pushback_verification": "Verified against current state: the inventory's D-inv-2 settles the bullet's shortening with its replay judgement, and cut-explore-onboard's Shipped as says Sal took it at that propose; not stale.",
+  "resolution_summary": {
+    "resolved": 1,
+    "stale_suppressed": 0,
+    "deferred": 0,
+    "escalated": 0
+  },
+  "resolutions": [
+    {
+      "severity": "WARNING",
+      "title": "G3's row names the decision-writing bullet's shortening as an edit outside the inventory, but the inventory decided it (D-inv-2)",
+      "marker_source": "internal-review",
+      "file": "orbit/changes/close/design.md",
+      "line": 136,
+      "classification": "trivial_fix",
+      "action": "Deleted the cut taken at cut-explore-onboard's propose from G3's parenthetical, leaving explore's sixth move as the example of an edit outside the inventory. Re-wrapped design D3 and the proposal's budget-test bullet to 120 columns (the verification pass's commentary).",
+      "ripple_cascade": {
+        "applied": [
+          "orbit/changes/close/proposal.md"
+        ],
+        "flagged_not_applied": []
+      },
+      "sweep": {
+        "retired": [
+          "took at propose among them"
+        ],
+        "introduced": [
+          {
+            "path": "orbit/changes/close/design.md",
+            "text": "added at apply, among them)"
+          }
+        ],
+        "searched": [
+          "took at propose",
+          "D-inv-2",
+          "outside it"
+        ],
+        "scope": [
+          "orbit/architecture/reduce-orbit-phase2.md",
+          "orbit/explore/inventory/explore.md"
+        ],
+        "kept": []
+      },
+      "remedy": "repair",
+      "outcome": "resolved"
+    }
+  ],
+  "remaining_markers_in_scope": 0,
+  "persisted_escalations": [],
+  "final_assessment": "The verification pass's one finding resolved: G3's row no longer names the decision-writing bullet's shortening (D-inv-2, settled in the inventory) as an edit outside it; explore's sixth move is its example. Design D3 and the proposal's long lines re-wrapped.",
+  "iteration": 3,
+  "next_recommended": "/orbit:apply close — user-invoked",
+  "tripwires": [
+    {
+      "sensor": "touchpoints",
+      "outcome": "quiet",
+      "deviations": [],
+      "reference": "96e4dec8e9bab1e75902d7a7a1fdeff863c0173e",
+      "frozen": false,
+      "evidence": {
+        "files": [],
+        "share": null,
+        "share_fired": false,
+        "malformed": [],
+        "settings": {
+          "on_fire": "record",
+          "exempt": [
+            "orbit/",
+            "test/",
+            "tests/",
+            "__tests__/",
+            "*.test.*",
+            "*.spec.*",
+            "docs/",
+            "*.md"
+          ],
+          "per_file_lines": 40,
+          "share_percent": 20
+        },
+        "notes": []
+      }
+    }
+  ],
+  "ripple_misses": 0
+}

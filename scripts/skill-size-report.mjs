@@ -6,8 +6,12 @@
  * prints, per skill: the body's characters, lines and estimated tokens (characters / 4) against the 5,000 tokens
  * Claude Code keeps of an invoked skill after a compaction, then each reference file's size; then the totals.
  *
- * It reports and never fails: it always exits 0, so a CI step running it cannot fail the build. The budget that
- * does fail is `test/core/templates/skill-body-budget.test.ts`.
+ * The budget it reports against is `orbit-skill-generation`'s requirement "Every generated skill body fits what a
+ * compaction keeps": every body at most 5,000 estimated tokens, so 20,000 characters, a rule that outlives
+ * reduce-orbit-phase2. It reports and never fails: it always exits 0, so a CI step running it cannot fail the build.
+ * The suite carries the requirement: `test/core/templates/skill-body-budget.test.ts` fails on a body over its
+ * ceiling or a ceiling over the cap, and when KEPT_AFTER_COMPACTION or CHARS_PER_TOKEN below differs from its own
+ * (it reads each from this file as one live `const <NAME> = <digits>;` line, outside any comment, so keep that form).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

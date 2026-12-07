@@ -1,0 +1,9 @@
+schema: spec-driven
+created: 2026-11-28
+schema_version: 5
+architecture:
+  doc: reduce-orbit-phase2
+  stage: close
+base_fingerprints:
+  orbit-conventions:
+    An edit ledger holds every tightened body to its recorded text: sha256:322989b13a84e9cfba88c2939d9115ecbf06c9e17cc67feef7f1ebf804d0245f
